@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.ysolo.Encrust</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-only</project_license>
+  <name>Encrust</name>
+  <summary>Prepare 3D models for resin printers</summary>
+  <developer id="app.encrust">
+    <name>Encrust contributors</name>
+  </developer>
+  <description>
+    <p>Encrust is a free slicer for MSLA and SLA resin printers. Load a model, orient it, hollow it, add supports and slice it into the file your printer reads.</p>
+    <p>Before you print, it checks every layer for what wastes resin: islands with nothing under them, trapped resin and layers likely to pull off the plate.</p>
+  </description>
+  <launchable type="desktop-id">io.github.ysolo.Encrust.desktop</launchable>
+  <url type="homepage">https://encrust.app</url>
+  <url type="bugtracker">https://github.com/vvvlladimir/Encrust/issues</url>
+  <url type="vcs-browser">https://github.com/vvvlladimir/Encrust</url>
+  <categories>
+    <category>Graphics</category>
+    <category>3DGraphics</category>
+  </categories>
+  <provides>
+    <binary>encrust-gui</binary>
+    <binary>encrust</binary>
+    <binary>encrust-mcp</binary>
+    <mediatype>application/x-encrust</mediatype>
+    <mediatype>application/x-encrust-sliced</mediatype>
+    <mediatype>model/stl</mediatype>
+    <mediatype>model/obj</mediatype>
+    <mediatype>model/3mf</mediatype>
+  </provides>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.12.0" date="2026-12-27"/>
+  </releases>
+</component>

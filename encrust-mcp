@@ -1,0 +1,4 @@
+#!/bin/sh
+# Official MCP server from Encrust's .mcpb extension. Its sibling `encrust`
+# engine binary sits in the same directory and is found by encrust-mcp.
+exec /app/extra/encrust-mcp/server/encrust-mcp "$@"

@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /app/extra/encrust/usr/bin/encrust-gui "$@"

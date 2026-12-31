@@ -1,0 +1,81 @@
+id: io.github.ysolo.Encrust
+runtime: org.gnome.Platform
+runtime-version: "51"
+sdk: org.gnome.Sdk
+command: encrust-gui
+separate-locales: false
+build-options:
+  no-debuginfo: true
+finish-args:
+  # Desktop GUI essentials (Encrust is a GTK 3 / Wayland-X11 app).
+  - --share=ipc
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  # Printer discovery / SDCP network sending and optional update checks.
+  - --share=network
+  # Model and sliced-file folders only (plus removable media).
+  - --filesystem=xdg-documents
+  - --filesystem=xdg-download
+  - --filesystem=xdg-pictures
+  - --filesystem=xdg-desktop
+  - --filesystem=xdg-videos
+  - --filesystem=/run/media
+modules:
+  - name: encrust
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 encrust-gui /app/bin/encrust-gui
+      - install -Dm755 encrust /app/bin/encrust
+      - install -Dm755 encrust-mcp /app/bin/encrust-mcp
+      - install -Dm755 apply_extra.sh /app/bin/apply_extra
+      - install -Dm644 io.github.ysolo.Encrust.desktop /app/share/applications/io.github.ysolo.Encrust.desktop
+      - install -Dm644 io.github.ysolo.Encrust.metainfo.xml /app/share/metainfo/io.github.ysolo.Encrust.metainfo.xml
+      - install -Dm644 io.github.ysolo.Encrust.svg /app/share/icons/hicolor/scalable/apps/io.github.ysolo.Encrust.svg
+    sources:
+      # BEGIN encrust-assets
+      # Managed by scripts/resolve-release.py from the publish workflow: official
+      # Encrust GUI/CLI .deb + official MCP .mcpb, URL + SHA-256 + size pinned.
+      - type: extra-data
+        filename: encrust.deb
+        only-arches:
+          - x86_64
+        url: https://github.com/vvvlladimir/Encrust/releases/download/v0.12.0/encrust-linux-x86_64.deb
+        sha256: 43562acd3e2586344fcb8d3c2c914974f9a288e26e248f3a7ee55d580a7c6dc8
+        size: 35285070
+      - type: extra-data
+        filename: encrust.mcpb
+        only-arches:
+          - x86_64
+        url: https://github.com/vvvlladimir/Encrust/releases/download/v0.12.0/encrust-linux-x86_64.mcpb
+        sha256: 5217a6fc58bad7098f913ce4ecac87593e36365fc9e761aa48f848ff59dc793d
+        size: 12911388
+      - type: extra-data
+        filename: encrust.deb
+        only-arches:
+          - aarch64
+        url: https://github.com/vvvlladimir/Encrust/releases/download/v0.12.0/encrust-linux-aarch64.deb
+        sha256: 5b725b2768dc84686865c2596fdbfd942f8b266a8777697a93565c4502332877
+        size: 33719044
+      - type: extra-data
+        filename: encrust.mcpb
+        only-arches:
+          - aarch64
+        url: https://github.com/vvvlladimir/Encrust/releases/download/v0.12.0/encrust-linux-aarch64.mcpb
+        sha256: 8a5695472d5b532fc01cc0c8d7a1a58d2cf03bc98e60a044d28b2ebd23d49bd9
+        size: 12334212
+      # END encrust-assets
+      - type: file
+        path: encrust-gui
+      - type: file
+        path: encrust
+      - type: file
+        path: encrust-mcp
+      - type: file
+        path: apply_extra.sh
+      - type: file
+        path: io.github.ysolo.Encrust.desktop
+      - type: file
+        path: io.github.ysolo.Encrust.metainfo.xml
+      - type: file
+        path: io.github.ysolo.Encrust.svg
